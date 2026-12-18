@@ -127,7 +127,7 @@ spec:
                   name: openai-key
                   key: openai-api-key
             - name: OPENAI_MODEL
-              value: gpt-5-nano
+              value: gpt-5.4-nano
             - name: POSTGRES_DSN
               value: postgresql://postgres:postgres@postgres:5432/postgres
             - name: DD_DB_USER

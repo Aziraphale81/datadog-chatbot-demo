@@ -50,7 +50,7 @@ config.fastapi["service_name"] = DD_SERVICE
 config.fastapi["request_span_name"] = "http.request"
 config.http.trace_query_string = True
 
-OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-5-nano")
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-5.4-nano")
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 POSTGRES_DSN = os.getenv(
     "POSTGRES_DSN", "postgresql://postgres:postgres@postgres:5432/postgres"
@@ -446,7 +446,8 @@ def _insert_message_blocking(
 
 async def call_openai(prompt: str) -> str:
     # Use Chat Completions API for broad compatibility across openai client versions
-    # Note: gpt-5-nano doesn't accept max_completion_tokens parameter
+    # Note: GPT-5 family models only support default sampling params, so don't pass
+    # temperature or max_completion_tokens here (see worker for the same handling)
     response = await client.chat.completions.create(
         model=OPENAI_MODEL,
         messages=[{"role": "user", "content": prompt}]

@@ -38,7 +38,7 @@ RABBITMQ_PASS = os.getenv('RABBITMQ_PASS', 'guest')
 REQUEST_QUEUE = os.getenv('REQUEST_QUEUE', 'chat_requests')
 RESPONSE_QUEUE = os.getenv('RESPONSE_QUEUE', 'chat_responses')
 OPENAI_API_KEY = os.getenv('OPENAI_API_KEY')
-OPENAI_MODEL = os.getenv('OPENAI_MODEL', 'gpt-5-nano')
+OPENAI_MODEL = os.getenv('OPENAI_MODEL', 'gpt-5.4-nano')
 
 # Initialize OpenAI client (30s timeout to fail fast on bad key or API slowness)
 openai_client = OpenAI(api_key=OPENAI_API_KEY, timeout=30.0)

@@ -204,7 +204,7 @@ resource "datadog_service_definition_yaml" "openai" {
     dd-service     = "openai-api"
     team           = "team:chatbot"
     application    = "chatbot-demo"
-    description    = "External AI service providing language model capabilities (gpt-4o-mini)"
+    description    = "External AI service providing language model capabilities (gpt-5.4-nano)"
     tier           = "tier1"
     lifecycle      = "production"
     contacts = [
