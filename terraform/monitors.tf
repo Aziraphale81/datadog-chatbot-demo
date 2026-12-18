@@ -446,7 +446,7 @@ resource "datadog_monitor" "openai_api_errors" {
     - OpenAI API status page
     - API key validity and quotas
     - Rate limiting issues
-    - Model availability (gpt-5-nano)
+    - Model availability (gpt-5.4-nano; a 404 model_not_found means the model was deprecated)
     
     ${var.alert_email != "" ? "@${var.alert_email}" : ""}
     ${var.alert_slack_channel != "" ? var.alert_slack_channel : ""}

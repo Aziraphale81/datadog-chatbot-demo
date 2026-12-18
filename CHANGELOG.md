@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+- **Chat + title generation failing on every request**: OpenAI deprecated `gpt-5-nano`
+  - Worker streaming chat and backend `/sessions/{id}/generate-title` got `404 model_not_found` ("The model `gpt-5-nano` has been deprecated")
+  - Switched `OPENAI_MODEL` to `gpt-5.4-nano` (same nano tier) in worker/backend defaults and `k8s/worker.yaml` / `k8s/backend.yaml`
+  - Request parameters are unchanged: the worker's `"gpt-5"` check still omits `temperature` / `max_completion_tokens`
+  - Updated the OpenAI monitor message and the `openai-api` Software Catalog description
+
 ### Added
 - **RUM source map upload (optional)**: Unminified stack traces in Error Tracking
   - Frontend build uploads source maps to Datadog when `api-key` is in `datadog-keys` (BuildKit secret; key never stored in image)
